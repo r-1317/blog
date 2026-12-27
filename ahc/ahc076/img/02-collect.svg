@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="960" height="328" viewBox="0 -48 960 328">
+  <title>同じ届け先のプレゼントをまとめながら右隣のプレゼントを回収する</title>
+  <desc>文字は届け先を表す。左の山の上から3個を右に移し、届け先が y の3個をまとめる。次に左に残った x と w を右に重ねる。</desc>
+  <defs>
+    <g id="cells" fill="#eef3f5" stroke="#9eb4bc" stroke-width="1.5">
+      <rect y="252" width="220" height="16" rx="4"/>
+      <path d="M110 252v16"/>
+    </g>
+    <rect id="box" x="-41" y="-22" width="82" height="44" rx="5" stroke-width="1.5"/>
+    <g id="bottom-two">
+      <use xlink:href="#box" fill="#dce8ee" stroke="#7994a4"/>
+      <text y="7">x</text>
+      <use xlink:href="#box" y="-48" fill="#dce8ee" stroke="#7994a4"/>
+      <text y="-41">w</text>
+    </g>
+    <g id="y">
+      <use xlink:href="#box" fill="#ffd59d" stroke="#bd651b"/>
+      <text y="7">y</text>
+    </g>
+    <g id="top-three">
+      <use xlink:href="#y"/>
+      <use xlink:href="#y" y="-48"/>
+      <use xlink:href="#box" y="-96" fill="#dce8ee" stroke="#7994a4"/>
+      <text y="-89">z</text>
+    </g>
+    <g id="right-stack">
+      <use xlink:href="#y" y="229"/>
+      <use xlink:href="#top-three" y="181"/>
+    </g>
+    <g id="move" fill="#1558cc">
+      <path d="M-49 123H25V112L49 128L25 144V133H-49Z"/>
+    </g>
+  </defs>
+  <rect y="-48" width="960" height="328" fill="white"/>
+  <g font-family="Times New Roman, serif" font-size="31" font-style="italic" text-anchor="middle" fill="#183e46">
+    <use xlink:href="#cells" x="10"/>
+    <use xlink:href="#bottom-two" x="65" y="229"/>
+    <use xlink:href="#top-three" x="65" y="133"/>
+    <use xlink:href="#y" x="175" y="229"/>
+
+    <text x="300" y="108" font-size="24">k = 3</text>
+    <use xlink:href="#move" x="300"/>
+    <use xlink:href="#cells" x="370"/>
+    <use xlink:href="#bottom-two" x="425" y="229"/>
+    <use xlink:href="#right-stack" x="535"/>
+
+    <text x="660" y="108" font-size="24">k = 2</text>
+    <use xlink:href="#move" x="660"/>
+    <use xlink:href="#cells" x="730"/>
+    <use xlink:href="#right-stack" x="895"/>
+    <use xlink:href="#bottom-two" x="895" y="37"/>
+  </g>
+</svg>

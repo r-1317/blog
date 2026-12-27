@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHC076(仮タイトル)</title>
+
+<style>
+:root {
+  --ink: #111827;
+  --border: #e5e7eb;
+  --accent: #001FBF;
+  font: 16px/1.85 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+  color: var(--ink);
+  background: white;
+  overflow-wrap: anywhere;
+  scroll-padding-top: 1.5rem;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1080px, 90%); margin: auto; }
+.banner { border-bottom: 1px solid var(--border); }
+.banner .wrap { padding-block: 2rem; }
+.banner h1 { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.25rem); }
+.banner p { color: #526371; margin: .55rem 0 0; font-size: .92rem; }
+.layout { display: flex; align-items: start; gap: 6%; padding-block: 3rem 6rem; }
+nav {
+  flex: 0 0 24%;
+  min-width: 0;
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow: auto;
+  font-size: .91rem;
+  line-height: 1.55;
+}
+summary { display: flex; align-items: center; gap: .6rem; font-weight: 700; cursor: pointer; }
+summary svg { color: var(--accent); }
+summary::after { content: "⌄"; margin-left: auto; color: #64748b; }
+details[open] summary::after { transform: rotate(180deg); }
+nav ul { list-style: none; padding: 0; margin: 1rem 0 0; border-left: 1px solid var(--border); }
+nav ul ul { margin: 0; border: 0; font-size: .86rem; }
+nav a {
+  display: block;
+  padding: .48rem .75rem .48rem 1rem;
+  margin-left: -1px;
+  border-left: 3px solid transparent;
+  text-decoration: none;
+  font-weight: 600;
+  color: #374151;
+}
+nav ul ul a { font-weight: 400; color: #536070; padding-left: 2rem; }
+nav a[aria-current] { color: var(--accent); border-color: var(--accent); }
+main { min-width: 0; width: min(100%, 48rem); margin-inline: auto; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.4; margin: 2rem 0 1rem; text-wrap: pretty; }
+main :is(h1, h2) {
+  font-size: 1.55rem;
+  margin-top: 2.8rem;
+  padding-bottom: .72rem;
+  border-bottom: 1px solid var(--border);
+}
+main :is(h1, h2)::before {
+  content: "";
+  display: inline-block;
+  width: .28rem;
+  height: 1em;
+  border-radius: .2rem;
+  margin-right: .65rem;
+  vertical-align: -.1em;
+  background: var(--accent);
+}
+h3 { font-size: 1.3rem; }
+h2 + h3 { margin-top: 1.4rem; }
+h4 { font-size: 1.12rem; }
+main > :first-child { margin-top: 0; }
+p { margin: .9rem 0; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent); text-decoration: underline; }
+main a[href^="http"]::after { content: "↗" / ""; font-size: .8em; margin-left: .18em; }
+ul, ol { padding-left: 1.5rem; }
+li::marker { color: #000; }
+main li + li { margin-top: .4rem; }
+img, video, object, iframe, embed, svg { max-width: 100%; vertical-align: middle; }
+img, video { height: auto; }
+object { margin-block: .4rem .75rem; }
+video { background: #111827; border-radius: 10px; }
+figure { margin-inline: 0; }
+figcaption { color: #6b7280; font-size: .9em; }
+blockquote { margin: 1.5rem 0; border-left: 3px solid var(--accent); padding: .1rem 1rem; color: #475569; }
+hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+code { font-size: .91em; background: #f3f4f6; padding: .15em .3em; border-radius: 4px; }
+pre { padding: 1rem; overflow: auto; line-height: 1.6; }
+pre code { padding: 0; background: transparent; }
+pre, table { border: 1px solid var(--border); border-radius: 10px; }
+table { display: block; width: fit-content; max-width: 100%; overflow: auto; border-spacing: 0; }
+th, td { padding: .5rem 1rem; }
+td { border-top: 1px solid var(--border); }
+pre, th, tbody tr:nth-child(even) { background: #fafafa; }
+@media (max-width: 800px) {
+  .banner .wrap { padding-block: 1.5rem; }
+  .layout { display: block; padding-block: 1.4rem 4rem; }
+  nav { position: static; max-height: none; margin-bottom: 2rem; padding: .85rem 1rem;
+        border: 1px solid var(--border); border-radius: 10px; }
+  main :is(h1, h2) { font-size: 1.35rem; }
+  main ul, main ol { padding-left: 1.15rem; }
+}
+@media (max-width: 340px) {
+  .wrap { width: calc(100% - 20px); }
+}
+@media print {
+  nav { display: none; }
+  .layout, main { display: block; width: 100%; }
+}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="wrap">
+    <h1>AHC076(仮タイトル)</h1>
+    <p>作成日: 2026-12-27(仮の日付)</p>
+  </div>
+</header>
+<div class="wrap layout">
+  <nav aria-label="目次">
+    <details open>
+      <summary><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4h2m3 0h11M1 9h2m3 0h11M1 14h2m3 0h11"/></svg>目次</summary>
+      <ul>
+      <li><a href="#はじめに" id="toc-はじめに">はじめに</a></li>
+      <li><a href="#問題の概要" id="toc-問題の概要">問題の概要</a></li>
+      <li><a href="#01-1つずつ配送していく" id="toc-01-1つずつ配送していく">01: 1つずつ配送していく</a></li>
+      <li><a href="#02-全部まとめてから配送する" id="toc-02-全部まとめてから配送する">02: 全部まとめてから配送する</a></li>
+      <li><a href="#03-集荷の時点でソートする-失敗" id="toc-03-集荷の時点でソートする-失敗">03: 集荷の時点でソートする (失敗)</a></li>
+      <li><a href="#04-原点に戻る動きをなくす" id="toc-04-原点に戻る動きをなくす">04: 原点に戻る動きをなくす</a></li>
+      <li><a href="#05-空きマスを避けつつ2行ずつ埋める" id="toc-05-空きマスを避けつつ2行ずつ埋める">05: 空きマスを避けつつ2行ずつ埋める</a></li>
+      <li><a href="#最終結果" id="toc-最終結果">最終結果</a></li>
+      <li><a href="#おわりに" id="toc-おわりに">おわりに</a></li>
+      <li><a href="#復習" id="toc-復習">復習</a></li>
+      </ul>
+    </details>
+  </nav>
+  <main>
+<h2 id="はじめに">はじめに</h2>
+<p>AHC076で10位になったのでその参加記を書こうと思います。</p>
+<p>当時のAlgorithmのレーティングは1082でした。そのため高度なアルゴリズムを用いた実装などは行っていません。この記事をご覧の多くの方が実装できる内容だと思います。[この文は変なのであとで書き直そう]</p>
+<p>[もう少し前置きを入れる]</p>
+<p>間違いなどがあったら申し訳ございません。</p>
+<h2 id="問題の概要">問題の概要</h2>
+<p><a href="https://atcoder.jp/contests/ahc076/tasks/ahc076_a">https://atcoder.jp/contests/ahc076/tasks/ahc076_a</a></p>
+<ul>
+<li><span class="math inline">20 × 20</span> の盤面があり、各マスに1つずつプレゼントが置かれている</li>
+<li>各プレゼントごとに届け先があり、すべてのプレゼントを届け先に運びたい
+<ul>
+<li>複数のプレゼントの届け先が同じになることもある</li>
+</ul></li>
+<li>プレゼントはマスに積み上げることができる
+<ul>
+<li>高さの上限は存在せず、すべてを1マスに積み上げることもできる</li>
+</ul></li>
+<li>各操作では、マスに積み上げられたプレゼントを上からいくつか選んで、上下左右の隣接するマスの山の上に乗せる</li>
+<li>最小の手数ですべてのプレゼントを配送する</li>
+</ul>
+<p>プレゼントの届け先が重複するというのは見落としていた方もいらっしゃることでしょう。 私も最初の解法を仕上げてから気が付きました。</p>
+<h2 id="01-1つずつ配送していく">01: 1つずつ配送していく</h2>
+<p><a href="https://atcoder.jp/contests/ahc076/submissions/81665949">https://atcoder.jp/contests/ahc076/submissions/81665949</a></p>
+<p>まずは愚直に1つずつ配送していきます。</p>
+<p>届け先のマスに既にプレゼントがある場合は、新たに配送するプレゼントがそのマスの最下層に来るようにしました。 これは届け先の直前のマスまで来てから、その上に届け先に既にあるプレゼントをすべて乗せることで実現しています。</p>
+<p><video src="./img/01-vis.mp4" controls=""><a href="./img/01-vis.mp4">01のビジュアライザの動画</a></video></p>
+<h4 id="01の提出結果">01の提出結果</h4>
+<ul>
+<li>提出日時: 2026-12-26 16:01:19</li>
+<li>絶対スコア: 10657275</li>
+<li>順位: 39/135</li>
+</ul>
+<p>これを提出するまでに1時間かかってしまいました。</p>
+<h2 id="02-全部まとめてから配送する">02: 全部まとめてから配送する</h2>
+<p><a href="https://atcoder.jp/contests/ahc076/submissions/81667588">https://atcoder.jp/contests/ahc076/submissions/81667588</a></p>
+<p>01のビジュアライザを見て、届け先が同じものはすべて重ねた方が良さそうだと考えました。 また、全てのプレゼントを1つの山にまとめてから配ると効率が良いとも考えたため、蛇行しながらすべてのプレゼントを回収しつつ、その山の中で届け先が同じものはすべて連続した位置にある状態を維持するようにしました。</p>
+<p>下図のような操作をすると、同一目的地のプレゼントがまとまった状態を維持しつつプレゼントを回収する動作を2手で行うことができます。</p>
+<p>届け先のマスに配送するときも、同様の手順で操作し、1マスあたり最大2手で荷物を置いていくことができます。</p>
+<p><img src="./img/02-collect.svg" alt="左の山の上3個を右に移して届け先が y の3個をまとめ、残った x と w を右に重ねる様子" /></p>
+<p>このプログラムでは、集荷が終わってから原点に移動しています。これは集荷の際の経路をそのまま配達に再利用するためですが、その分だけ非効率です。公式の解説スライドにあるように左端の列を残して集荷したほうが良かったでしょう。次からはそうしようと思います。</p>
+<p><video src="./img/02-vis.mp4" controls=""><a href="./img/02-vis.mp4">02のビジュアライザの動画</a></video></p>
+<h4 id="02の提出結果">02の提出結果</h4>
+<ul>
+<li>提出日時: 2026-12-26 17:24:05</li>
+<li>絶対スコア: 49615444</li>
+<li>順位: 9/289</li>
+</ul>
+<p>これで9位になりました。 50人くらいは同じことをしているだろうと思っていたため衝撃的でした。</p>
+<h2 id="03-集荷の時点でソートする-失敗">03: 集荷の時点でソートする (失敗)</h2>
+<p>配達のたびに2手かかるのを改善すべく、集荷が終わった時点ですでに配送する順にソートされた状態を作ろうと考えました。これが実現できたら、すべての配達を1手で行えるはずです。</p>
+<p>しかし、この方法では1つ回収するたびに通常3手かかってしまいます。これでは削減できる手数よりも増える手数のほうが大きいと考え、この方針はやめることにしました。</p>
+<p><video src="./img/03-vis.mp4" controls=""><a href="./img/03-vis.mp4">03のビジュアライザの動画</a></video></p>
+<p>おそらく実装に問題があり、正常に動いていない様子。</p>
+<h2 id="04-原点に戻る動きをなくす">04: 原点に戻る動きをなくす</h2>
+<p>02で言及していたように、今までの実装では集荷の経路を配達でも再利用するために、集荷が終わったあとに原点に戻っていました。これで19手が無駄に消費されています。</p>
+<p>すでに、この19手が惜しい段階に来ているため、配達時の経路を別で組み直すことにしました。 集荷時の終着点である<span class="math inline">(19,0)</span>から配達を始めるようにしました。</p>
+<p><video src="./img/04-vis.mp4" controls=""><a href="./img/04-vis.mp4">04のビジュアライザの動画</a></video></p>
+<h4 id="04の提出結果">04の提出結果</h4>
+<ul>
+<li>提出日時: 2026-12-26 18:01:46</li>
+<li>絶対スコア: 50321124</li>
+<li>順位: 11/335</li>
+</ul>
+<h2 id="05-空きマスを避けつつ2行ずつ埋める">05: 空きマスを避けつつ2行ずつ埋める</h2>
+<h2 id="最終結果">最終結果</h2>
+<h2 id="おわりに">おわりに</h2>
+<h2 id="復習">復習</h2>
+<p>ToDo: 03の集荷と木での配送を使った解法</p>
+  </main>
+</div>
+<script>
+  const menu = document.querySelector('nav details');
+  const mobile = matchMedia('(max-width: 800px)');
+  function resizeMenu() { menu.open = !mobile.matches; }
+  resizeMenu();
+  mobile.addEventListener('change', resizeMenu);
+
+  const entries = Array.from(menu.querySelectorAll('a[href^="#"]'), link =>
+    [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))]);
+  function updateCurrent() {
+    const current = entries.filter(([, heading]) =>
+      heading && heading.getBoundingClientRect().top <= 90).pop() || entries[0];
+    for (const entry of entries) {
+      if (entry === current) entry[0].setAttribute('aria-current', 'location');
+      else entry[0].removeAttribute('aria-current');
+    }
+  }
+  updateCurrent();
+  addEventListener('scroll', updateCurrent, {passive: true});
+</script>
+</body>
+</html>
