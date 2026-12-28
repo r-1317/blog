@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1104" height="346" viewBox="0 0 1104 346" font-family="Arial, 'Noto Sans CJK JP', sans-serif" text-anchor="middle" fill="#183e46">
+  <title>配達経路の例（Seed 0、16〜19行目）</title>
+  <desc>左下の (19, 0) から右へ進む。同じ列のもう一方が届け先なら先に縦に移動する。右端で上の2行に移り、左へ進む。左端では (17, 0) に届けてから (16, 0) に戻り、上へ進む。</desc>
+  <defs>
+    <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse" x="48" y="62">
+      <rect width="52" height="52" fill="#edf2f4" stroke="#d0dfe3" stroke-width="2"/>
+    </pattern>
+    <g id="gift">
+      <rect x="-14" y="-10" width="28" height="26" rx="4" fill="#9ceacf" stroke="white" stroke-width="2"/>
+      <path fill="#09866f" d="M-15-11H-3Q-16-16-9-18Q-4-19 0-12Q4-19 9-18Q16-16 3-11H15V-6H-15Z"/>
+      <path stroke="#9ceacf" stroke-width="3" d="M0-11v5"/>
+    </g>
+    <circle id="dot" r="5" fill="#1558cc"/>
+  </defs>
+  <rect width="1104" height="346" fill="white"/>
+  <rect x="48" y="62" width="1040" height="208" fill="url(#grid)" stroke="#c8d9dd"/>
+  <path stroke="#8eaeb7" stroke-width="2.5" d="M48 166h1040"/>
+  <g font-size="18" fill="#42606b">
+    <text x="74" y="32">0</text>
+    <text x="126" y="32">1</text>
+    <text x="178" y="32">2</text>
+    <text x="230" y="32">3</text>
+    <text x="282" y="32">4</text>
+    <text x="334" y="32">5</text>
+    <text x="386" y="32">6</text>
+    <text x="438" y="32">7</text>
+    <text x="490" y="32">8</text>
+    <text x="542" y="32">9</text>
+    <text x="594" y="32">10</text>
+    <text x="646" y="32">11</text>
+    <text x="698" y="32">12</text>
+    <text x="750" y="32">13</text>
+    <text x="802" y="32">14</text>
+    <text x="854" y="32">15</text>
+    <text x="906" y="32">16</text>
+    <text x="958" y="32">17</text>
+    <text x="1010" y="32">18</text>
+    <text x="1062" y="32">19</text>
+    <text x="23" y="95">16</text>
+    <text x="23" y="147">17</text>
+    <text x="23" y="199">18</text>
+    <text x="23" y="251">19</text>
+  </g>
+  <g>
+    <use xlink:href="#gift" x="74" y="88"/>
+    <use xlink:href="#gift" x="126" y="88"/>
+    <use xlink:href="#gift" x="178" y="88"/>
+    <use xlink:href="#gift" x="334" y="88"/>
+    <use xlink:href="#gift" x="386" y="88"/>
+    <use xlink:href="#gift" x="438" y="88"/>
+    <use xlink:href="#gift" x="542" y="88"/>
+    <use xlink:href="#gift" x="594" y="88"/>
+    <use xlink:href="#gift" x="698" y="88"/>
+    <use xlink:href="#gift" x="854" y="88"/>
+    <use xlink:href="#gift" x="906" y="88"/>
+    <use xlink:href="#gift" x="958" y="88"/>
+    <use xlink:href="#gift" x="1010" y="88"/>
+    <use xlink:href="#gift" x="1062" y="88"/>
+    <use xlink:href="#gift" x="74" y="140"/>
+    <use xlink:href="#gift" x="178" y="140"/>
+    <use xlink:href="#gift" x="230" y="140"/>
+    <use xlink:href="#gift" x="282" y="140"/>
+    <use xlink:href="#gift" x="334" y="140"/>
+    <use xlink:href="#gift" x="386" y="140"/>
+    <use xlink:href="#gift" x="438" y="140"/>
+    <use xlink:href="#gift" x="802" y="140"/>
+    <use xlink:href="#gift" x="1010" y="140"/>
+    <use xlink:href="#gift" x="1062" y="140"/>
+    <use xlink:href="#gift" x="126" y="192"/>
+    <use xlink:href="#gift" x="230" y="192"/>
+    <use xlink:href="#gift" x="282" y="192"/>
+    <use xlink:href="#gift" x="386" y="192"/>
+    <use xlink:href="#gift" x="438" y="192"/>
+    <use xlink:href="#gift" x="490" y="192"/>
+    <use xlink:href="#gift" x="542" y="192"/>
+    <use xlink:href="#gift" x="594" y="192"/>
+    <use xlink:href="#gift" x="646" y="192"/>
+    <use xlink:href="#gift" x="698" y="192"/>
+    <use xlink:href="#gift" x="750" y="192"/>
+    <use xlink:href="#gift" x="802" y="192"/>
+    <use xlink:href="#gift" x="958" y="192"/>
+    <use xlink:href="#gift" x="74" y="244"/>
+    <use xlink:href="#gift" x="126" y="244"/>
+    <use xlink:href="#gift" x="334" y="244"/>
+    <use xlink:href="#gift" x="594" y="244"/>
+    <use xlink:href="#gift" x="646" y="244"/>
+    <use xlink:href="#gift" x="698" y="244"/>
+    <use xlink:href="#gift" x="750" y="244"/>
+    <use xlink:href="#gift" x="802" y="244"/>
+  </g>
+  <path id="route" d="M74 244 H126 V192 H334 V244 H386 V192 H594 V244 H646 V192 H698 V244 H750 V192 H802 V244 H958 V192 H1062 V88 H1010 V140 H958 V88 H802 V140 H698 V88 H438 V140 H386 V88 H334 V140 H178 V88 H80 V140 H68 V49" fill="none" stroke="#1558cc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="74" cy="244" r="6" fill="#1558cc"/>
+  <path fill="#1558cc" d="M61 53L68 41 75 53Z"/>
+  <use xlink:href="#dot" x="490" y="88"/>
+  <use xlink:href="#dot" x="646" y="88"/>
+  <use xlink:href="#dot" x="802" y="88"/>
+  <use xlink:href="#dot" x="698" y="140"/>
+  <use xlink:href="#dot" x="750" y="140"/>
+  <use xlink:href="#dot" x="958" y="140"/>
+  <use xlink:href="#dot" x="178" y="192"/>
+  <use xlink:href="#dot" x="334" y="192"/>
+  <use xlink:href="#dot" x="1010" y="192"/>
+  <use xlink:href="#dot" x="1062" y="192"/>
+  <use xlink:href="#dot" x="386" y="244"/>
+  <use xlink:href="#dot" x="854" y="244"/>
+  <use xlink:href="#dot" x="906" y="244"/>
+  <use xlink:href="#dot" x="958" y="244"/>
+  <g font-size="22" text-anchor="start">
+    <path d="M74 300V244" stroke="#1558cc" stroke-width="2"/>
+    <text x="51" y="324" fill="#1558cc" font-weight="bold">始点 (19, 0)</text>
+    <use xlink:href="#gift" x="284" y="315"/>
+    <text x="311" y="323">届け先</text>
+    <rect x="578" y="300" width="30" height="30" fill="#edf2f4" stroke="#c8d9dd"/>
+    <text x="621" y="323">空きマス</text>
+    <use xlink:href="#dot" x="779" y="315"/>
+    <text x="797" y="323">通過する空きマス</text>
+    <path d="M989 315h30" stroke="#1558cc" stroke-width="5"/>
+    <text x="1027" y="323">経路</text>
+  </g>
+</svg>
